@@ -1,12 +1,15 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Login</h2>
-
 <form method="POST">
     {{ form.hidden_tag() }}
-    {{ form.email.label }} {{ form.email() }}<br>
-    {{ form.password.label }} {{ form.password() }}<br>
+
+    {{ form.email(class_="input-field") }}
+    {{ form.email(default="student@tup.edu.ph") }}<br>
+
+    {{ form.password.label }}
+    {{ form.password(placeholder="Enter your password") }}<br>
+
     {{ form.submit() }}
 </form>
 {% endblock %}

@@ -80,8 +80,8 @@ def logout():
 @app.route('/students')
 @login_required
 def students():
-    student_list = Student.query.all()
-    return render_template('students.html', students=student_list)
+    students = Student.query.order_by(Student.full_name).all()
+    return render_template('students.html', students=students)
 
 @app.route('/add-student', methods=['POST'])
 @login_required
